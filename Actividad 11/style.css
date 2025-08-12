@@ -1,0 +1,88 @@
+:root{
+  --bg:#f7fbff;
+  --card:#ffffff;
+  --text:#0b0b0c;
+  --accent:#0b63d6; /* azul trámite */
+  --green:#2a9d50;  /* salud */
+  --red:#d64545;    /* familia */
+  --muted:#666;
+  --focus: #ffbf47;
+  --radius:12px;
+  font-size:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+body{background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;}
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;padding:.5rem;background:#000;color:#fff;z-index:1000;border-radius:6px}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(90deg,#fff 0,#f3f7fb);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hamburger{font-size:1.6rem;padding:8px;border-radius:8px;background:transparent;border:1px solid #ddd}
+.top-info{display:flex;gap:10px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-weight:700}
+.user-greet{line-height:1}
+.greet{font-size:.9rem;color:var(--muted)}
+.name{font-weight:600}
+.meta{font-size:.85rem;color:var(--muted)}
+
+/* Layout */
+.app{display:flex;flex-direction:column;min-height:100vh}
+main.main{display:flex;gap:12px;padding:12px}
+.left-panel{flex:1}
+.right-panel{flex:1.2;display:flex;flex-direction:column;gap:12px}
+
+/* Side menu */
+.side-menu{position:fixed;left:0;top:0;bottom:0;width:320px;padding:18px;background:#fff;box-shadow:2px 0 12px rgba(0,0,0,.1);overflow:auto;z-index:40}
+.menu-section{padding:12px;border-radius:10px;margin-bottom:10px;color:#fff}
+.menu-section.blue{background:var(--accent)}
+.menu-section.green{background:var(--green)}
+.menu-section.red{background:var(--red)}
+.menu-section h3{margin:0 0 8px;font-size:1rem}
+.menu-section ul{list-style:none;padding:0;margin:0}
+.menu-section a{color:#fff;text-decoration:none;display:block;padding:6px 0}
+
+/* Cards */
+.card{background:var(--card);padding:12px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(11,11,12,.04)}
+.calendar-card{padding:8px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;padding:6px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.calendar-cell{min-height:64px;padding:6px;border-radius:8px;background:#f4f7fb;border:1px solid #eef3fb}
+.calendar-cell .date{font-weight:700}
+.event-badge{display:inline-block;padding:4px 6px;border-radius:8px;color:#fff;font-size:0.8rem;margin-top:6px}
+
+/* colors for events */
+.ev-salud{background:var(--green)}
+.ev-tramite{background:var(--accent)}
+.ev-familiar{background:var(--red)}
+
+.primary{background:var(--accent);color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer}
+.btn-ghost{background:transparent;border:1px solid #ddd;padding:8px;border-radius:8px;cursor:pointer}
+.large{width:100%;padding:14px}
+
+/* tasks list */
+.tasks-list{list-style:none;padding:0;margin:0}
+.tasks-list li{padding:8px;border-bottom:1px solid #f0f0f0}
+
+/* action circles */
+.action-circles{display:flex;gap:12px;margin-top:8px}
+.circle{flex:1;padding:18px;border-radius:50%;background:#fff;border:1px solid #eee;text-align:center;cursor:pointer}
+
+/* modal */
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:#fff;padding:18px;border-radius:12px;width:92%;max-width:420px}
+
+/* meds */
+.med-form input{width:100%;padding:8px;margin:8px 0;border-radius:8px;border:1px solid #ddd}
+.meds-card ul{list-style:none;padding:0;margin:0}
+
+/* accessibility focus */
+a:focus,button:focus,input:focus,select:focus{outline:3px solid var(--focus);outline-offset:3px}
+
+@media (max-width:800px){
+  .side-menu{width:86%}
+  main.main{flex-direction:column}
+  .left-panel,.right-panel{width:100%}
+  .calendar-cell{min-height:60px}
+}

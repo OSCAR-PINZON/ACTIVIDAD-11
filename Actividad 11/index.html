@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panel Personal - Oscar Pinzón</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: #e6f4e6;
+    color: #333;
+  }
+  header {
+    background-color: #2e7d32;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+  .menu-btn {
+    font-size: 26px;
+    cursor: pointer;
+  }
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .user-pic {
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e7d32;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  nav {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100%;
+    background-color: #1b5e20;
+    color: white;
+    padding-top: 10px;
+    transition: left 0.3s;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.4);
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    margin-left: 220px;
+    cursor: pointer;
+  }
+  nav a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .submenu {
+    display: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding-left: 15px;
+  }
+  main {
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  h1,
+  h2 {
+    text-align: center;
+  }
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .day-name {
+    font-weight: bold;
+    text-align: center;
+  }
+  .day {
+    background-color: white;
+    border: 1px solid #ccc;
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  .salud {
+    background-color: #81c784;
+    color: white;
+  }
+  .servicio {
+    background-color: #64b5f6;
+    color: white;
+  }
+  .medicina {
+    background-color: #ef5350;
+    color: white;
+  }
+  footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #2e7d32;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);
+  }
+  .footer-btn {
+    background-color: white;
+    color: #2e7d32;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  .bottom-panel {
+    display: none;
+    position: fixed;
+    bottom: 50px;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top: 2px solid #ccc;
+    padding: 10px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+  }
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+  }
+  .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+  }
+  .modal-content select,
+  .modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+  }
+  .month-nav {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .month-nav button {
+    background-color: #64b5f6;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  .month-nav button:hover {
+    background-color: #4a90e2;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <h1>Bienvenido</h1>
+    <div class="user-info">
+      <div class="user-pic">👤</div>
+      <div class="user-text">
+        <h2>Oscar Pinzón</h2>
+        <p>27 años</p>
+      </div>
+    </div>
+  </header>
+
+  <nav id="menu">
+    <button class="close-btn" onclick="toggleMenu()">✖</button>
+    <a
+      href="#"
+      style="background-color: #64b5f6"
+      onclick="toggleSubmenu('servicios')"
+      >📒 Servicios Varios</a
+    >
+    <div id="servicios" class="submenu">
+      <a href="#">Visita al IESS - 15/08/2025</a>
+    </div>
+    <a href="#" style="background-color: #81c784" onclick="toggleSubmenu('salud')"
+      >🩺 Salud</a
+    >
+    <div id="salud" class="submenu">
+      <a href="#">Cita Cardiología - 05/08/2025</a>
+    </div>
+  </nav>
+
+  <main>
+    <h2 id="monthYearLabel">Agosto 2025</h2>
+
+    <div class="calendar" id="calendar"></div>
+
+    <div class="month-nav">
+      <button onclick="cambiarMes(-1)">← Mes anterior</button>
+      <button onclick="cambiarMes(1)">Mes siguiente →</button>
+    </div>
+  </main>
+
+  <footer>
+    <button class="footer-btn" onclick="toggleBottom('emergencias')">🚨 Emergencias</button>
+    <button class="footer-btn" onclick="toggleBottom('familia')">👨‍👩‍👧 Familia</button>
+    <button class="footer-btn" onclick="toggleBottom('notas')">📝 Notas</button>
+  </footer>
+
+  <div id="emergencias" class="bottom-panel">
+    <ul>
+      <li>👮 Policía Nacional - 1800-335486</li>
+      <li>🚒 Bomberos Quito - 102</li>
+      <li>🚑 Cruz Roja Ecuatoriana - (02) 228-1313</li>
+      <li>🏥 Hospital Eugenio Espejo - (02) 258-4595</li>
+      <li>🏥 Hospital Isidro Ayora - (02) 295-2379</li>
+    </ul>
+  </div>
+  <div id="familia" class="bottom-panel">
+    <ul>
+      <li>👨 Papá: Termo Pinzón - 099999999</li>
+    </ul>
+  </div>
+  <div id="notas" class="bottom-panel">
+    <ul>
+      <li>Comprar medicinas antes del 31</li>
+    </ul>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3>Agregar Evento</h3>
+      <p id="modal-date"></p>
+      <select id="tipo">
+        <option value="">Seleccionar tipo</option>
+        <option value="salud">Salud</option>
+        <option value="servicio">Servicio</option>
+        <option value="medicina">Medicina</option>
+      </select>
+      <input type="text" id="nota" placeholder="Escribir nota" />
+      <button onclick="guardarEvento()">Guardar</button>
+      <button onclick="cerrarModal()">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menu");
+      menu.style.left = menu.style.left === "0px" ? "-260px" : "0px";
+    }
+    function toggleSubmenu(id) {
+      const submenu = document.getElementById(id);
+      submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+    }
+    function toggleBottom(id) {
+      document.querySelectorAll(".bottom-panel").forEach((panel) => {
+        panel.style.display = panel.id === id && panel.style.display !== "block" ? "block" : "none";
+      });
+    }
+
+    // Variables para mes y año
+    let mesActual = 7; // Agosto (0-indexed, 0=Enero)
+    let añoActual = 2025;
+
+    // Diccionario de eventos guardados (clave: yyyy-mm-dd)
+    let eventos = {};
+
+    const diasSemana = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+    function generarCalendario() {
+      const calendar = document.getElementById("calendar");
+      calendar.innerHTML = ""; // limpiar calendario
+
+      // Mostrar nombres de días de la semana
+      diasSemana.forEach((d) => {
+        const dayName = document.createElement("div");
+        dayName.className = "day-name";
+        dayName.textContent = d;
+        calendar.appendChild(dayName);
+      });
+
+      // Calcular primer día del mes (0=Domingo)
+      const primerDiaMes = new Date(añoActual, mesActual, 1).getDay();
+      // Ajustar para que lunes sea 0 (JavaScript domingo=0)
+      let offset = primerDiaMes === 0 ? 6 : primerDiaMes - 1;
+
+      // Agregar días en blanco antes del primer día del mes
+      for (let i = 0; i < offset; i++) {
+        const blank = document.createElement("div");
+        blank.className = "day";
+        blank.style.border = "none";
+        blank.style.cursor = "default";
+        blank.textContent = "";
+        calendar.appendChild(blank);
+      }
+
+      // Cantidad de días del mes
+      const diasMes = new Date(añoActual, mesActual + 1, 0).getDate();
+
+      for (let i = 1; i <= diasMes; i++) {
+        const dayDiv = document.createElement("div");
+        dayDiv.className = "day";
+        dayDiv.textContent = i;
+
+        // Fecha formateada yyyy-mm-dd
+        const fechaClave = `${añoActual}-${String(mesActual + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`;
+
+        // Si hay evento para ese día, agregar clase y título
+        if (eventos[fechaClave]) {
+          dayDiv.classList.add(eventos[fechaClave].tipo);
+          dayDiv.title = eventos[fechaClave].nota;
+        }
+
+        dayDiv.onclick = () => abrirModal(i);
+        calendar.appendChild(dayDiv);
+      }
+    }
+
+    function abrirModal(dia) {
+      diaSeleccionado = dia;
+      document.getElementById("modal-date").textContent = `Día ${dia} de ${obtenerNombreMes(mesActual)} ${añoActual}`;
+      document.getElementById("tipo").value = "";
+      document.getElementById("nota").value = "";
+      document.getElementById("modal").style.display = "flex";
+    }
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    let diaSeleccionado = null;
+
+    function guardarEvento() {
+      const tipo = document.getElementById("tipo").value;
+      const nota = document.getElementById("nota").value.trim();
+      if (!tipo || !nota) {
+        alert("Selecciona tipo y escribe una nota");
+        return;
+      }
+      const fechaClave = `${añoActual}-${String(mesActual + 1).padStart(2, "0")}-${String(diaSeleccionado).padStart(2, "0")}`;
+      eventos[fechaClave] = { tipo, nota };
+
+      cerrarModal();
+      generarCalendario();
+    }
+
+    function cambiarMes(cambio) {
+      mesActual += cambio;
+      if (mesActual > 11) {
+        mesActual = 0;
+        añoActual++;
+      } else if (mesActual < 0) {
+        mesActual = 11;
+        añoActual--;
+      }
+      document.getElementById("monthYearLabel").textContent = `${obtenerNombreMes(mesActual)} ${añoActual}`;
+      generarCalendario();
+    }
+
+    function obtenerNombreMes(mes) {
+      const meses = [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+      return meses[mes];
+    }
+
+    // Inicializar
+    document.getElementById("monthYearLabel").textContent = `${obtenerNombreMes(mesActual)} ${añoActual}`;
+    generarCalendario();
+  </script>
+</body>
+</html>
